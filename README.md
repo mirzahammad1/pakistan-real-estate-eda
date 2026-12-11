@@ -1,3 +1,5 @@
+![Pakistan Real Estate EDA](assets/banner.png)
+
 # Pakistan Real Estate Market Analytics (Zameen.com EDA)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
@@ -54,6 +56,31 @@ pip install -r requirements.txt
 
 jupyter notebook notebooks/zameen_eda_final.ipynb
 ```
+
+---
+
+## Analytical Workflow
+
+```mermaid
+flowchart LR
+    Raw["Raw Listings (data/zameen_raw.csv)"] --> Clean["PKR & Area Unit Standardization + RapidFuzz City Cleaning"]
+    Clean --> Outliers["IQR / Z-Score Outlier Treatment"]
+    Outliers --> Feat["Feature Engineering (price_per_sqft, log_price, bedroom buckets)"]
+    Feat --> EDA["Visual Market Analysis (visuals/)"]
+    EDA --> Report["Executive Insights Report (reports/zameen_eda_insights_report.pdf)"]
+```
+
+---
+
+## Market Visual Highlights
+
+| Top 10 Cities by Price | Feature Correlation Heatmap |
+| :---: | :---: |
+| ![Price by City Top 10](visuals/price_by_city_top10.png) | ![Correlation Heatmap](visuals/correlation_heatmap.png) |
+
+| Price by Property Type | Price by Bedroom Bucket |
+| :---: | :---: |
+| ![Price by Property Type](visuals/price_by_property_type.png) | ![Price by Bedroom Bucket](visuals/price_by_bedroom_bucket.png) |
 
 ---
 
